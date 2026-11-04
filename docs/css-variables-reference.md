@@ -54,7 +54,7 @@ You can now remove this import. The component handles its own styling automatica
 | `--hub-ref-radius-md` | `0.375rem` |
 | `--hub-ref-border-width` | `1px` |
 | `--hub-sys-text-body` | `#212529` |
-| `--hub-sys-text-muted` | `#6c757d` |
+| `--hub-sys-text-muted` | `#6a737b` |
 | `--hub-sys-surface-page` | `#fff` |
 | `--hub-sys-surface-elevated` | `rgba(0, 0, 0, 0.03)` |
 | `--hub-sys-border-color-default` | `#dee2e6` |
@@ -99,7 +99,7 @@ These variables are defined in the component's `:host` and can be overridden.
 | `--hub-board-column-cap-color` | `inherit` |
 | `--hub-board-column-header-title-color` | `inherit` |
 | `--hub-board-column-header-title-spacer-y` | `var(--hub-ref-space-2, 0.5rem)` |
-| `--hub-board-column-header-subtitle-color` | `var(--hub-sys-text-muted, #6c757d)` |
+| `--hub-board-column-header-subtitle-color` | `var(--hub-sys-text-muted, #6a737b)` |
 | `--hub-board-column-height` | `100%` |
 | `--hub-board-column-color` | `var(--hub-board-container-color)` |
 | `--hub-board-column-bg` | `var(--hub-board-container-bg)` |
@@ -112,7 +112,7 @@ These variables are defined in the component's `:host` and can be overridden.
 | `--hub-board-card-spacer-x` | `var(--hub-ref-space-3, 1rem)` |
 | `--hub-board-card-title-spacer-y` | `var(--hub-ref-space-2, 0.5rem)` |
 | `--hub-board-card-title-color` | `inherit` |
-| `--hub-board-card-subtitle-color` | `var(--hub-sys-text-muted, #6c757d)` |
+| `--hub-board-card-subtitle-color` | `var(--hub-sys-text-muted, #6a737b)` |
 | `--hub-board-card-border-width` | `var(--hub-board-border-width)` |
 | `--hub-board-card-border-color` | `var(--hub-board-border-color)` |
 | `--hub-board-card-border-radius` | `var(--hub-board-border-radius)` |

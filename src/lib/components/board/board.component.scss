@@ -33,7 +33,7 @@
 	--hub-board-column-body-padding-x: var(--hub-board-column-spacer-x);
 	--hub-board-column-header-title-color: inherit;
 	--hub-board-column-header-title-spacer-y: var(--hub-ref-space-2, 0.5rem);
-	--hub-board-column-header-subtitle-color: var(--hub-sys-text-muted, #6c757d);
+	--hub-board-column-header-subtitle-color: var(--hub-sys-text-muted, #6a737b);
 	--hub-board-column-height: 100%;
 	--hub-board-column-color: var(--hub-board-container-color);
 	--hub-board-column-bg: var(--hub-board-container-bg);
@@ -41,7 +41,7 @@
 	--hub-board-card-spacer-x: var(--hub-ref-space-3, 1rem);
 	--hub-board-card-title-spacer-y: var(--hub-ref-space-2, 0.5rem);
 	--hub-board-card-title-color: inherit;
-	--hub-board-card-subtitle-color: var(--hub-sys-text-muted, #6c757d);
+	--hub-board-card-subtitle-color: var(--hub-sys-text-muted, #6a737b);
 	--hub-board-card-border-width: var(--hub-board-border-width);
 	--hub-board-card-border-color: var(--hub-board-border-color);
 	--hub-board-card-border-radius: var(--hub-board-border-radius);
@@ -207,7 +207,7 @@
 			&-subtitle {
 				margin-top: calc(-0.5 * var(--hub-board-column-header-title-spacer-y, var(--hub-ref-space-2, 0.5rem)));
 				margin-bottom: 0;
-				color: var(--hub-board-column-header-subtitle-color, var(--hub-sys-text-muted, #6c757d));
+				color: var(--hub-board-column-header-subtitle-color, var(--hub-sys-text-muted, #6a737b));
 			}
 
 			&:first-child {
@@ -385,7 +385,7 @@
 		&-subtitle {
 			margin-top: calc(-0.5 * var(--hub-board-card-title-spacer-y, var(--hub-ref-space-2, 0.5rem)));
 			margin-bottom: 0;
-			color: var(--hub-board-card-subtitle-color, var(--hub-sys-text-muted, #6c757d));
+			color: var(--hub-board-card-subtitle-color, var(--hub-sys-text-muted, #6a737b));
 		}
 
 		&-header {
