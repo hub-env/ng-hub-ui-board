@@ -654,6 +654,10 @@ Available parameters cover the accent, container/column/card colours, borders an
 }
 ```
 
+## Glass
+
+Glass is switched on by the glass layer of `ng-hub-ui-ds`: put `[data-hub-glass]`, or `data-theme="glass"`, on an ancestor. Columns and cards turn translucent, with the sheen and the light rim. Neither blurs, because they sit in the page flow. The header and footer bands of a column or a card add no tint of their own. The drag preview is a browser snapshot made with the native `setDragImage`, so it cannot blur; to make it look like glass, add `hub-glass-surface` to your own preview template. Without the layer nothing changes: every value falls back to the opaque one it had before. The pointer light needs `provideHubGlassLight()` from `ng-hub-ui-utils`.
+
 ## Real-world Use Cases
 
 The `ng-hub-ui-board` component is versatile and has been used in a variety of real-world applications, such as:

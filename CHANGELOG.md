@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.8.0] - 2026-11-20
+
+### Added
+
+- **The board follows the glass layer of `ng-hub-ui-ds`.** Under an ancestor with `[data-hub-glass]` or
+  `data-theme="glass"` columns and cards turn translucent, with the sheen and the light rim. Neither blurs,
+  because they sit in the page flow, where a blur has nothing behind it but the page backdrop. The header
+  and footer bands of a column or a card add no tint of their own, so the surface shows through them. The
+  drag preview is a browser snapshot made with the native `setDragImage`, so it cannot blur; to make it
+  look like glass, add `hub-glass-surface` to your own preview template. Without the layer the board
+  paints exactly as before.
+
 ## [22.7.3] - 2026-11-04
 
 ### Fixed

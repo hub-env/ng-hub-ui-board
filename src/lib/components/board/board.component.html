@@ -28,7 +28,7 @@
 					(dragend)="onColumnDragEnd($event)"
 				>
 					<div
-						class="hub-board__column"
+						class="hub-board__column hub-glass-surface"
 						role="group"
 						[ngClass]="column.classlist"
 						[style]="column.style"
@@ -64,7 +64,7 @@
 									</div>
 								}
 								<div
-									class="hub-board__card"
+									class="hub-board__card hub-glass-surface"
 									role="listitem"
 									[class.hub-board__card--disabled]="card.disabled"
 									[class.hub-board__card--grabbed]="isCardGrabbed(card)"

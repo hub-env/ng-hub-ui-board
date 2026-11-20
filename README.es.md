@@ -654,6 +654,10 @@ Los parámetros disponibles cubren el acento, los colores del contenedor/columna
 }
 ```
 
+## Cristal
+
+El cristal lo activa la capa de cristal de `ng-hub-ui-ds`: pon `[data-hub-glass]`, o `data-theme="glass"`, en un ancestro. Las columnas y las tarjetas se vuelven translúcidas, con el brillo y el filo de luz. Ninguna desenfoca, porque forman parte del flujo de la página. Las bandas de cabecera y pie de una columna o de una tarjeta no añaden tinte propio. La vista previa del arrastre es una captura del navegador hecha con `setDragImage` nativo, así que no puede desenfocar; para que parezca cristal, añade `hub-glass-surface` a tu propia plantilla de vista previa. Sin la capa no cambia nada: cada valor vuelve al opaco que tenía antes. La luz del puntero necesita `provideHubGlassLight()` de `ng-hub-ui-utils`.
+
 ## Casos de uso reales
 
 El componente `ng-hub-ui-board` es versátil y se ha utilizado en una gran variedad de aplicaciones reales, como por ejemplo:

@@ -166,12 +166,17 @@
 		width: var(--hub-board-column-width, 256px);
 		color: var(--hub-board-container-color, var(--hub-sys-text-body, #212529));
 		word-wrap: break-word;
-		background-color: var(--hub-board-column-bg, var(--hub-sys-surface-page, #fff));
+		background-color: color-mix(
+			in srgb,
+			var(--hub-board-column-bg, var(--hub-sys-surface-page, #fff)) var(--hub-sys-glass-opacity, 100%),
+			transparent
+		);
+		background-image: var(--hub-sys-glass-sheen, none);
 		background-clip: border-box;
 		border: var(--hub-board-column-border-width, var(--hub-ref-border-width, 1px)) solid
 			var(--hub-board-column-border-color, var(--hub-sys-border-color-default, #dee2e6));
 		border-radius: var(--hub-board-column-border-radius, var(--hub-ref-radius-md, 0.375rem));
-		box-shadow: var(--hub-board-column-box-shadow, none);
+		box-shadow: var(--hub-sys-glass-rim, 0 0 #0000), var(--hub-board-column-box-shadow, none);
 
 		&-body {
 			flex: 1 1 auto;
@@ -195,7 +200,11 @@
 			padding: var(--hub-board-column-header-padding-y) var(--hub-board-column-header-padding-x);
 			margin: 0;
 			color: var(--hub-board-column-header-color);
-			background-color: var(--hub-board-column-header-bg);
+			background-color: color-mix(
+				in srgb,
+				var(--hub-board-column-header-bg) var(--hub-sys-glass-inner-opacity, 100%),
+				transparent
+			);
 			border-bottom: var(--hub-board-column-border-width, var(--hub-ref-border-width, 1px)) solid
 				var(--hub-board-column-border-color, var(--hub-sys-border-color-default, #dee2e6));
 
@@ -227,7 +236,11 @@
 		&-footer {
 			padding: var(--hub-board-column-footer-padding-y) var(--hub-board-column-footer-padding-x);
 			color: var(--hub-board-column-footer-color);
-			background-color: var(--hub-board-column-footer-bg);
+			background-color: color-mix(
+				in srgb,
+				var(--hub-board-column-footer-bg) var(--hub-sys-glass-inner-opacity, 100%),
+				transparent
+			);
 			border-top: var(--hub-board-column-border-width, var(--hub-ref-border-width, 1px)) solid
 				var(--hub-board-column-border-color, var(--hub-sys-border-color-default, #dee2e6));
 
@@ -254,12 +267,17 @@
 		height: var(--hub-board-card-height, auto);
 		color: var(--hub-board-container-color, var(--hub-sys-text-body, #212529));
 		word-wrap: break-word;
-		background-color: var(--hub-board-card-bg, var(--hub-sys-surface-page, #fff));
+		background-color: color-mix(
+			in srgb,
+			var(--hub-board-card-bg, var(--hub-sys-surface-page, #fff)) var(--hub-sys-glass-opacity, 100%),
+			transparent
+		);
+		background-image: var(--hub-sys-glass-sheen, none);
 		background-clip: border-box;
 		border: var(--hub-board-card-border-width, var(--hub-ref-border-width, 1px)) solid
 			var(--hub-board-card-border-color, var(--hub-sys-border-color-default, #dee2e6));
 		border-radius: var(--hub-board-card-border-radius, var(--hub-board-border-radius, var(--hub-ref-radius-md, 0.375rem)));
-		box-shadow: var(--hub-board-card-box-shadow, none);
+		box-shadow: var(--hub-sys-glass-rim, 0 0 #0000), var(--hub-board-card-box-shadow, none);
 		cursor: grab;
 		user-select: none;
 		transition: var(--hub-board-drag-transition, transform 250ms cubic-bezier(0, 0, 0.2, 1));
@@ -391,7 +409,11 @@
 		&-header {
 			padding: var(--hub-board-card-header-padding-y) var(--hub-board-card-header-padding-x);
 			color: var(--hub-board-card-header-color);
-			background-color: var(--hub-board-card-header-bg);
+			background-color: color-mix(
+				in srgb,
+				var(--hub-board-card-header-bg) var(--hub-sys-glass-inner-opacity, 100%),
+				transparent
+			);
 			border-bottom: var(--hub-board-card-border-width, var(--hub-ref-border-width, 1px)) solid
 				var(--hub-board-card-border-color, var(--hub-sys-border-color-default, #dee2e6));
 
@@ -420,7 +442,11 @@
 		&-footer {
 			padding: var(--hub-board-card-footer-padding-y) var(--hub-board-card-footer-padding-x);
 			color: var(--hub-board-card-footer-color);
-			background-color: var(--hub-board-card-footer-bg);
+			background-color: color-mix(
+				in srgb,
+				var(--hub-board-card-footer-bg) var(--hub-sys-glass-inner-opacity, 100%),
+				transparent
+			);
 			border-top: var(--hub-board-card-border-width, var(--hub-ref-border-width, 1px)) solid
 				var(--hub-board-card-border-color, var(--hub-sys-border-color-default, #dee2e6));
 

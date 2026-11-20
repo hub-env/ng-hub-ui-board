@@ -20,6 +20,7 @@ This table details the functionalities of the `ng-hub-ui-board` library and indi
 | | Custom Column Footer Template (`*columnFooterTpt`) | ✅ |
 | **Configuration** | Disable Column Sorting | ✅ |
 | | Accessible Board Name (`boardLabel`) | ✅ |
+| | Translucent columns and cards, without blur, under the `ng-hub-ui-ds` glass layer | ❌ |
 
 ---
 *Note: ✅ indicates an active interactive example is available in the documentation. ❌ indicates functionality exists but no example yet.*
