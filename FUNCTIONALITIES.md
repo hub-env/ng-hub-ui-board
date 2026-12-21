@@ -18,6 +18,8 @@ This table details the functionalities of the `ng-hub-ui-board` library and indi
 | **Templates** | Custom Card Template (`*cardTpt`) | ✅ |
 | | Custom Column Header Template (`*columnHeaderTpt`) | ✅ |
 | | Custom Column Footer Template (`*columnFooterTpt`) | ✅ |
+| | Custom Empty Column Template (`*columnEmptyTpt`) | ✅ |
+| | Custom Drop Target Template (`*columnDropTpt`) | ✅ |
 | **Configuration** | Disable Column Sorting | ✅ |
 | | Accessible Board Name (`boardLabel`) | ✅ |
 | | Translucent columns and cards, without blur, under the `ng-hub-ui-ds` glass layer | ❌ |

@@ -196,6 +196,25 @@
 			}
 		}
 
+		&-empty {
+			flex: 1 1 auto;
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+
+		// Layer over the whole column during a drag. It ignores the pointer so dragover and
+		// drop keep reaching the column body underneath, and the drop index stays right.
+		&-drop {
+			position: absolute;
+			inset: 0;
+			z-index: 2;
+			display: flex;
+			flex-direction: column;
+			pointer-events: none;
+			border-radius: inherit;
+		}
+
 		&-header {
 			padding: var(--hub-board-column-header-padding-y) var(--hub-board-column-header-padding-x);
 			margin: 0;

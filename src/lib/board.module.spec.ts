@@ -16,6 +16,7 @@ import { HubBoardComponent } from './components/board/board.component';
 		<hub-board>
 			<ng-template cardDragPreview let-card="card">{{ card.title }}</ng-template>
 			<ng-template columnDragPreview let-column="column">{{ column.title }}</ng-template>
+			<ng-template columnEmptyTpt let-column="column">{{ column.title }}</ng-template>
 		</hub-board>
 	`
 })
@@ -42,5 +43,6 @@ describe('HubBoardModule', () => {
 
 		expect(board.cardDragPreviewTpt()).toBeTruthy();
 		expect(board.columnDragPreviewTpt()).toBeTruthy();
+		expect(board.columnEmptyTpt()).toBeTruthy();
 	});
 });

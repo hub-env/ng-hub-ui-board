@@ -259,6 +259,27 @@ Se usa para añadir un pie de página a cada columna. Útil para información de
 </ng-template>
 ```
 
+### Plantilla de columna vacía (HubBoardColumnEmptyDirective)
+
+Se muestra dentro del cuerpo de una columna que no tiene tarjetas, para que una columna vacía se explique sola u ofrezca una primera acción. La plantilla recibe la columna como contexto. Se pinta dentro del cuerpo de la columna, así que la columna sigue aceptando tarjetas soltadas mientras la plantilla está a la vista, y desaparece en cuanto la columna tiene una tarjeta.
+
+```html
+<ng-template columnEmptyTpt let-column="column">
+	<p>Todavía no hay nada en {{ column.title }}.</p>
+	<button (click)="addCard(column)">Añadir una tarjeta</button>
+</ng-template>
+```
+
+### Plantilla de columna de destino (HubBoardColumnDropDirective)
+
+Se pinta encima de una columna mientras arrastras una tarjeta sobre ella, pero solo si la columna acepta esa tarjeta: una columna cuyo `predicate` devuelve `false`, o con `cardSortingDisabled`, no la muestra nunca. La plantilla recibe `column` y `card`. La capa no captura el puntero, así que la tarjeta cae en el hueco que marca `cardPlaceholder`. Un SVG animado queda bien aquí; respeta `prefers-reduced-motion`.
+
+```html
+<ng-template columnDropTpt let-column="column" let-card="card">
+	<p>Suelta «{{ card.title }}» en {{ column.title }}</p>
+</ng-template>
+```
+
 ### Plantillas de arrastrar y soltar
 
 #### Plantilla de previsualización de arrastre de tarjeta (HubCardDragPreviewDirective)
@@ -698,7 +719,7 @@ Aquí tienes algunos problemas comunes y cómo resolverlos:
     ```typescript
     imports: [HubBoardComponent, HubCardTemplateDirective, HubBoardColumnHeaderDirective];
     ```
-- **Sintaxis de plantilla**: Verifica que estás usando los selectores de plantilla correctos (`cardTpt`, `columnHeaderTpt`, `columnFooterTpt`)
+- **Sintaxis de plantilla**: Verifica que estás usando los selectores de plantilla correctos (`cardTpt`, `columnHeaderTpt`, `columnFooterTpt`, `columnEmptyTpt`, `columnDropTpt`)
 
 ### 🛠️ Errores en tiempo de ejecución
 

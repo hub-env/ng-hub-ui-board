@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.9.0] - 2026-12-21
+
+### Added
+
+- **A template for a column with no cards.** `columnEmptyTpt` (`HubBoardColumnEmptyDirective`) draws
+  its content inside the body of any column that holds no cards, with the column as context, next
+  to `columnHeaderTpt` and `columnFooterTpt`. It renders inside the column body, so an empty column
+  still accepts dropped cards while the template is shown, and it goes away as soon as a card
+  arrives. Without the template an empty column looks exactly as before.
+- **A template for the column a card is being dragged over.** `columnDropTpt`
+  (`HubBoardColumnDropDirective`) draws a layer over a column while a card it accepts is dragged
+  over it, with `column` and `card` as context. Columns whose `predicate` refuses the card, or with
+  `cardSortingDisabled`, never show it. The layer ignores the pointer, so the drop still lands where
+  `cardPlaceholder` marks it. The documentation example uses an animated SVG.
+
 ## [22.8.0] - 2026-11-20
 
 ### Added

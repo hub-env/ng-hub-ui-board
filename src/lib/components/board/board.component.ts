@@ -13,6 +13,8 @@ import {
 	signal,
 	viewChild
 } from '@angular/core';
+import { HubBoardColumnDropDirective } from '../../directives/board-column-drop.directive';
+import { HubBoardColumnEmptyDirective } from '../../directives/board-column-empty.directive';
 import { HubBoardColumnFooterDirective } from '../../directives/board-column-footer.directive';
 import { HubBoardColumnHeaderDirective } from '../../directives/board-column-header.directive';
 import { HubCardDragPreviewDirective } from '../../directives/card-drag-preview.directive';
@@ -196,6 +198,23 @@ export class HubBoardComponent {
 	 * Custom column footer template supplied via the `columnFooterTpt` structural directive.
 	 */
 	readonly columnFooterTpt = contentChild(HubBoardColumnFooterDirective, {
+		read: TemplateRef<unknown>
+	});
+
+	/**
+	 * Custom empty-column template supplied via the `columnEmptyTpt` structural directive.
+	 * Shown inside the body of a column that has no cards; the template receives `column` as context.
+	 */
+	readonly columnEmptyTpt = contentChild(HubBoardColumnEmptyDirective, {
+		read: TemplateRef<unknown>
+	});
+
+	/**
+	 * Custom drop-target template supplied via the `columnDropTpt` structural directive.
+	 * Drawn over a column while a card it accepts is dragged over it; the template receives
+	 * `column` (the target) and `card` (the dragged card) as context.
+	 */
+	readonly columnDropTpt = contentChild(HubBoardColumnDropDirective, {
 		read: TemplateRef<unknown>
 	});
 
@@ -1018,6 +1037,18 @@ export class HubBoardComponent {
 	 * @param cardIndex - The index where the indicator would appear.
 	 * @returns Whether the drop indicator should be shown.
 	 */
+	/**
+	 * Determines if the `columnDropTpt` layer should cover a column. `hoveredColumnIndex` is
+	 * only set by {@link onCardDragOver} after the column's predicate accepted the card, so a
+	 * refusing column never gets here.
+	 *
+	 * @param columnIndex - The index of the column.
+	 * @returns Whether a card is being dragged over this accepting column.
+	 */
+	shouldShowColumnDropOverlay(columnIndex: number): boolean {
+		return this.dragState()?.type === 'card' && this.hoveredColumnIndex() === columnIndex;
+	}
+
 	shouldShowCardDropIndicator(columnIndex: number, cardIndex: number): boolean {
 		const state = this.dragState();
 		if (state?.type !== 'card') {

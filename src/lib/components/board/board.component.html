@@ -51,6 +51,14 @@
 							(dragleave)="onCardDragLeave($event, index)"
 							(drop)="onCardDrop($event, column, index)"
 						>
+							@if (!column.cards.length && columnEmptyTpt()) {
+								<div class="hub-board__column-empty">
+									<ng-container
+										[ngTemplateOutlet]="columnEmptyTpt() ?? null"
+										[ngTemplateOutletContext]="{ column: column }"
+									></ng-container>
+								</div>
+							}
 							@for (card of column.cards; let cardIndex = $index; track card) {
 								<!-- Card placeholder (before card) -->
 								@if (shouldShowCardDropIndicator(index, cardIndex)) {
@@ -109,6 +117,15 @@
 								</div>
 							}
 						</div>
+
+						@if (columnDropTpt() && shouldShowColumnDropOverlay(index)) {
+							<div class="hub-board__column-drop" aria-hidden="true">
+								<ng-container
+									[ngTemplateOutlet]="columnDropTpt() ?? null"
+									[ngTemplateOutletContext]="{ column: column, card: draggedCard }"
+								></ng-container>
+							</div>
+						}
 
 						@if (columnFooterTpt()) {
 							<div class="hub-board__column-footer">

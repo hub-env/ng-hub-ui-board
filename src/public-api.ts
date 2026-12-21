@@ -6,6 +6,8 @@
 export * from './lib/board.module';
 
 // directives
+export * from './lib/directives/board-column-drop.directive';
+export * from './lib/directives/board-column-empty.directive';
 export * from './lib/directives/board-column-footer.directive';
 export * from './lib/directives/board-column-header.directive';
 export * from './lib/directives/card-drag-preview.directive';

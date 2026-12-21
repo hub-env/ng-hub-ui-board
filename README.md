@@ -259,6 +259,27 @@ Used to add a footer to each column. Useful for summary information, quick actio
 </ng-template>
 ```
 
+### Empty Column Template (HubBoardColumnEmptyDirective)
+
+Shown inside the body of a column that has no cards, so an empty column can explain itself or offer a first action. The template receives the column as context. It renders inside the column body, which means the column keeps accepting dropped cards while the template is on screen, and the template goes away once the column holds a card.
+
+```html
+<ng-template columnEmptyTpt let-column="column">
+	<p>Nothing in {{ column.title }} yet.</p>
+	<button (click)="addCard(column)">Add a card</button>
+</ng-template>
+```
+
+### Drop Target Template (HubBoardColumnDropDirective)
+
+Drawn over a column while a card is dragged over it, but only when the column accepts that card: a column whose `predicate` returns `false`, or with `cardSortingDisabled`, never shows it. The template receives `column` and `card`. The layer ignores the pointer, so the card still drops in the slot `cardPlaceholder` marks. An animated SVG works well here; honour `prefers-reduced-motion`.
+
+```html
+<ng-template columnDropTpt let-column="column" let-card="card">
+	<p>Drop "{{ card.title }}" in {{ column.title }}</p>
+</ng-template>
+```
+
 ### Drag-and-Drop Templates
 
 #### Card Drag Preview Template (HubCardDragPreviewDirective)
@@ -698,7 +719,7 @@ Here are some common issues and how to resolve them:
     ```typescript
     imports: [HubBoardComponent, HubCardTemplateDirective, HubBoardColumnHeaderDirective];
     ```
-- **Template syntax**: Verify you're using the correct template selectors (`cardTpt`, `columnHeaderTpt`, `columnFooterTpt`)
+- **Template syntax**: Verify you're using the correct template selectors (`cardTpt`, `columnHeaderTpt`, `columnFooterTpt`, `columnEmptyTpt`, `columnDropTpt`)
 
 ### 🛠️ Runtime errors
 

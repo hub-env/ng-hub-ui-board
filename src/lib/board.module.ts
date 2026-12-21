@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { HubBoardComponent } from './components/board/board.component';
+import { HubBoardColumnDropDirective } from './directives/board-column-drop.directive';
+import { HubBoardColumnEmptyDirective } from './directives/board-column-empty.directive';
 import { HubBoardColumnFooterDirective } from './directives/board-column-footer.directive';
 import { HubBoardColumnHeaderDirective } from './directives/board-column-header.directive';
 import { HubCardDragPreviewDirective } from './directives/card-drag-preview.directive';
@@ -44,6 +46,8 @@ import { HubColumnPlaceholderDirective } from './directives/column-placeholder.d
 		HubCardTemplateDirective,
 		HubBoardColumnHeaderDirective,
 		HubBoardColumnFooterDirective,
+		HubBoardColumnEmptyDirective,
+		HubBoardColumnDropDirective,
 		HubCardPlaceholderDirective,
 		HubColumnPlaceholderDirective,
 		HubCardDragPreviewDirective,
@@ -54,6 +58,8 @@ import { HubColumnPlaceholderDirective } from './directives/column-placeholder.d
 		HubCardTemplateDirective,
 		HubBoardColumnHeaderDirective,
 		HubBoardColumnFooterDirective,
+		HubBoardColumnEmptyDirective,
+		HubBoardColumnDropDirective,
 		HubCardPlaceholderDirective,
 		HubColumnPlaceholderDirective,
 		HubCardDragPreviewDirective,
