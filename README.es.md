@@ -472,7 +472,16 @@ loadMoreCards(event: ReachedEndEvent) {
 
 ## Teclado y accesibilidad
 
-El tablero expone semántica ARIA de lista: el host es un `role="region"` nombrado por el input `boardLabel` (por defecto `'Board'`), la pista de columnas que contiene es un `role="list"` cuyos elementos son las columnas (`role="listitem"`), cada columna es un `role="group"` etiquetado, cada cuerpo de columna es un `role="list"` y cada tarjeta un `role="listitem"`.
+El tablero expone semántica ARIA de lista: el host es un `role="region"` nombrado por el input `boardLabel` (por defecto `'Board'`), la pista de columnas que contiene es un `role="list"` cuyos elementos son las columnas (`role="listitem"`), cada columna es un `role="group"` etiquetado, cada cuerpo de columna es un `role="list"` y cada tarjeta un `role="listitem"`. Una columna que muestra tu `columnEmptyTpt` deja de ser una lista hasta que llega una tarjeta, porque una lista solo puede contener elementos de lista.
+
+Los títulos de las columnas son encabezados, así que quien usa un lector de pantalla puede saltar de una columna a otra. Los de las tarjetas no lo son: la lista ya dice qué son. Pon en `headingLevel` un nivel más que el del título bajo el que va el tablero. Cambia lo que se anuncia, nunca el aspecto:
+
+```html
+<h3>Hoja de ruta</h3>
+<hub-board [board]="board()" [headingLevel]="4" />
+```
+
+Para toda la aplicación, usa `provideHubBoard({ headingLevel: 3 })`. Un `columnHeaderTpt` propio trae su encabezado y no la tiene en cuenta.
 
 Las tarjetas pueden reordenarse sin puntero — cada tarjeta habilitada es una parada de tabulación. Con una tarjeta enfocada:
 
@@ -487,23 +496,24 @@ Una región `aria-live="polite"` oculta visualmente anuncia agarres, movimientos
 
 Los siguientes inputs están disponibles en el `HubBoardComponent`:
 
-| Input                   | Tipo            | Descripción                                                                                                                  | Por defecto  |
-| ----------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `board`                 | `Board`         | El objeto del tablero que contiene las columnas y las tarjetas                                                               | `undefined`  |
-| `boardLabel`            | `string`        | Nombre accesible (`aria-label`) del contenedor del tablero                                                          | `'Board'`    |
-| `columnSortingDisabled` | `boolean`       | Deshabilita la ordenación de columnas mediante arrastrar y soltar                                                            | `false`      |
-| `dragBehavior`          | `DragBehavior`  | Controla cómo se comportan visualmente los elementos arrastrados: `'ghost'` (semitransparente), `'hide'` o `'collapse'`      | `'collapse'` |
-| `variant`               | `string`        | Acento semántico del marcador de posición de arrastrar y soltar. Los valores integrados (`'primary'` / `'success'` / `'danger'` / `'warning'` / `'info'`) usan los tintes exactos del sistema de diseño; cualquier otra palabra suelta se lee como `--hub-sys-color-<variant>` de la aplicación anfitriona, y un color literal (`#hex`, `rgb()`, `oklch()`, `var()`) se pasa tal cual | `undefined`  |
+| Input                   | Tipo                           | Descripción                                                                                                                                                                                                                                                                                                                                                                           | Por defecto  |
+| ----------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| `board`                 | `Board`                        | El objeto del tablero que contiene las columnas y las tarjetas                                                                                                                                                                                                                                                                                                                        | `undefined`  |
+| `boardLabel`            | `string`                       | Nombre accesible (`aria-label`) del contenedor del tablero                                                                                                                                                                                                                                                                                                                            | `'Board'`    |
+| `headingLevel`          | `HubBoardHeadingLevel` (1 a 6) | Nivel de título que se anuncia para las columnas en la cabecera por defecto                                                                                                                                                                                                                                                                                                           | `2`          |
+| `columnSortingDisabled` | `boolean`                      | Deshabilita la ordenación de columnas mediante arrastrar y soltar                                                                                                                                                                                                                                                                                                                     | `false`      |
+| `dragBehavior`          | `DragBehavior`                 | Controla cómo se comportan visualmente los elementos arrastrados: `'ghost'` (semitransparente), `'hide'` o `'collapse'`                                                                                                                                                                                                                                                               | `'collapse'` |
+| `variant`               | `string`                       | Acento semántico del marcador de posición de arrastrar y soltar. Los valores integrados (`'primary'` / `'success'` / `'danger'` / `'warning'` / `'info'`) usan los tintes exactos del sistema de diseño; cualquier otra palabra suelta se lee como `--hub-sys-color-<variant>` de la aplicación anfitriona, y un color literal (`#hex`, `rgb()`, `oklch()`, `var()`) se pasa tal cual | `undefined`  |
 
 ## Outputs
 
 Estos outputs son emitidos por el componente durante la interacción del usuario:
 
-| Output          | Tipo                                    | Descripción                                                                          |
-| --------------- | --------------------------------------- | ------------------------------------------------------------------------------------ |
-| `onCardClick`   | `OutputEmitterRef<BoardCard>`           | Se dispara cuando se hace clic en una tarjeta                                         |
-| `onCardMoved`   | `OutputEmitterRef<CardDragDropEvent>`   | Se emite cuando se mueve una tarjeta (dentro de una columna o entre columnas)         |
-| `onColumnMoved` | `OutputEmitterRef<ColumnDragDropEvent>` | Se emite cuando una columna se reordena mediante arrastrar y soltar                   |
+| Output          | Tipo                                    | Descripción                                                                             |
+| --------------- | --------------------------------------- | --------------------------------------------------------------------------------------- |
+| `onCardClick`   | `OutputEmitterRef<BoardCard>`           | Se dispara cuando se hace clic en una tarjeta                                           |
+| `onCardMoved`   | `OutputEmitterRef<CardDragDropEvent>`   | Se emite cuando se mueve una tarjeta (dentro de una columna o entre columnas)           |
+| `onColumnMoved` | `OutputEmitterRef<ColumnDragDropEvent>` | Se emite cuando una columna se reordena mediante arrastrar y soltar                     |
 | `reachedEnd`    | `OutputEmitterRef<ReachedEndEvent>`     | Se dispara cuando el usuario hace scroll hasta el final de una columna (carga diferida) |
 
 ## Interfaces
@@ -628,10 +638,10 @@ Las variantes integradas (`primary` / `success` / `danger` / `warning` / `info`)
 
 Internamente, esto rebasa el nuevo token `--hub-board-accent` (y su tinte sutil `--hub-board-accent-subtle`, derivado mediante `color-mix`), a través del cual se resuelven los colores de borde y fondo del marcador de posición:
 
-| Token                        | Descripción                                                                          |
-| ---------------------------- | ------------------------------------------------------------------------------------ |
-| `--hub-board-accent`         | Acento semántico del marcador de posición de arrastrar y soltar (rebasado por `variant`) |
-| `--hub-board-accent-subtle`  | Tinte sutil del acento, usado como fondo del marcador de posición                    |
+| Token                       | Descripción                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------- |
+| `--hub-board-accent`        | Acento semántico del marcador de posición de arrastrar y soltar (rebasado por `variant`) |
+| `--hub-board-accent-subtle` | Tinte sutil del acento, usado como fondo del marcador de posición                        |
 
 ### 🧵 Mixin Sass `hub-board-theme()`
 

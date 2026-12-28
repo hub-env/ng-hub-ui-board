@@ -472,7 +472,16 @@ loadMoreCards(event: ReachedEndEvent) {
 
 ## Keyboard & accessibility
 
-The board exposes ARIA list semantics: the host is a `role="region"` named by the `boardLabel` input (default `'Board'`), the columns track inside it is a `role="list"` whose items are the columns (`role="listitem"`), each column is a labelled `role="group"`, each column body is a `role="list"` and each card a `role="listitem"`.
+The board exposes ARIA list semantics: the host is a `role="region"` named by the `boardLabel` input (default `'Board'`), the columns track inside it is a `role="list"` whose items are the columns (`role="listitem"`), each column is a labelled `role="group"`, each column body is a `role="list"` and each card a `role="listitem"`. A column that shows your `columnEmptyTpt` drops the list role until a card arrives, because a list may only hold list items.
+
+Column titles are headings, so a screen-reader user can jump from one column to the next. Card titles are not: the list already says what they are. Set `headingLevel` to one more than the heading the board sits under. It changes what is announced, never how the titles look:
+
+```html
+<h3>Roadmap</h3>
+<hub-board [board]="board()" [headingLevel]="4" />
+```
+
+Set it for the whole application with `provideHubBoard({ headingLevel: 3 })`. A custom `columnHeaderTpt` brings its own heading and ignores it.
 
 Cards can be reordered without a pointer — every enabled card is a tab stop. With a card focused:
 
@@ -487,13 +496,14 @@ A visually hidden `aria-live="polite"` region announces grabs, moves, drops, can
 
 The following inputs are available on the `HubBoardComponent`:
 
-| Input                   | Type            | Description                                                                                            | Default      |
-| ----------------------- | --------------- | ------------------------------------------------------------------------------------------------------ | ------------ |
-| `board`                 | `Board`         | The board object containing columns and cards                                                          | `undefined`  |
-| `boardLabel`            | `string`        | Accessible name (`aria-label`) of the board container                                             | `'Board'`    |
-| `columnSortingDisabled` | `boolean`       | Disables drag-and-drop sorting of columns                                                              | `false`      |
-| `dragBehavior`          | `DragBehavior`  | Controls how dragged elements behave visually: `'ghost'` (semi-transparent), `'hide'`, or `'collapse'` | `'collapse'` |
-| `variant`               | `string`        | Semantic accent of the drag/drop placeholder. Built-in values (`'primary'` / `'success'` / `'danger'` / `'warning'` / `'info'`) use the exact design-system tints; any other bareword is read as `--hub-sys-color-<variant>` from the host application, and a literal colour (`#hex`, `rgb()`, `oklch()`, `var()`) is passed through unchanged | `undefined`  |
+| Input                   | Type                            | Description                                                                                                                                                                                                                                                                                                                                    | Default      |
+| ----------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| `board`                 | `Board`                         | The board object containing columns and cards                                                                                                                                                                                                                                                                                                  | `undefined`  |
+| `boardLabel`            | `string`                        | Accessible name (`aria-label`) of the board container                                                                                                                                                                                                                                                                                          | `'Board'`    |
+| `headingLevel`          | `HubBoardHeadingLevel` (1 to 6) | Heading level announced for the column titles of the default header                                                                                                                                                                                                                                                                            | `2`          |
+| `columnSortingDisabled` | `boolean`                       | Disables drag-and-drop sorting of columns                                                                                                                                                                                                                                                                                                      | `false`      |
+| `dragBehavior`          | `DragBehavior`                  | Controls how dragged elements behave visually: `'ghost'` (semi-transparent), `'hide'`, or `'collapse'`                                                                                                                                                                                                                                         | `'collapse'` |
+| `variant`               | `string`                        | Semantic accent of the drag/drop placeholder. Built-in values (`'primary'` / `'success'` / `'danger'` / `'warning'` / `'info'`) use the exact design-system tints; any other bareword is read as `--hub-sys-color-<variant>` from the host application, and a literal colour (`#hex`, `rgb()`, `oklch()`, `var()`) is passed through unchanged | `undefined`  |
 
 ## Outputs
 
@@ -628,10 +638,10 @@ Built-in variants (`primary` / `success` / `danger` / `warning` / `info`) use th
 
 Under the hood this re-bases the new `--hub-board-accent` token (and its subtle tint `--hub-board-accent-subtle`, derived via `color-mix`), through which the placeholder border and background colours resolve:
 
-| Token                        | Description                                                                |
-| ---------------------------- | -------------------------------------------------------------------------- |
-| `--hub-board-accent`         | Semantic accent of the drag/drop placeholder (re-based per `variant`)      |
-| `--hub-board-accent-subtle`  | Subtle tint of the accent, used as the placeholder background              |
+| Token                       | Description                                                           |
+| --------------------------- | --------------------------------------------------------------------- |
+| `--hub-board-accent`        | Semantic accent of the drag/drop placeholder (re-based per `variant`) |
+| `--hub-board-accent-subtle` | Subtle tint of the accent, used as the placeholder background         |
 
 ### 🧵 `hub-board-theme()` Sass mixin
 

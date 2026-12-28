@@ -49,6 +49,21 @@ describe('HubBoardComponent empty-column template', () => {
 		expect(markers[0].textContent).toContain('Nothing in Vacant');
 	});
 
+	it('drops the list role while the template is shown, since a list may only hold list items', () => {
+		const fixture = setup();
+		const roles = () =>
+			[...fixture.nativeElement.querySelectorAll('.hub-board__column-body')].map((el: Element) =>
+				el.getAttribute('role')
+			);
+		expect(roles()).toEqual(['list', null]);
+
+		const board = fixture.componentInstance.board();
+		board.columns![1].cards.push({ id: 21, columnId: 2, title: 'Arrived', data: {} });
+		fixture.componentInstance.board.set({ ...board });
+		fixture.detectChanges();
+		expect(roles()).toEqual(['list', 'list']);
+	});
+
 	it('removes the template once the column receives a card', () => {
 		const fixture = setup();
 		const board = fixture.componentInstance.board();

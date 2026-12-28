@@ -13,6 +13,7 @@ import {
 	signal,
 	viewChild
 } from '@angular/core';
+import { HUB_BOARD_CONFIG, HubBoardHeadingLevel } from '../../board-config';
 import { HubBoardColumnDropDirective } from '../../directives/board-column-drop.directive';
 import { HubBoardColumnEmptyDirective } from '../../directives/board-column-empty.directive';
 import { HubBoardColumnFooterDirective } from '../../directives/board-column-footer.directive';
@@ -112,6 +113,14 @@ export class HubBoardComponent {
 	 * Defaults to `'Board'`.
 	 */
 	readonly boardLabel = input<string>('Board');
+
+	/**
+	 * Heading level announced for the column titles of the default header. Set it to one more
+	 * than the heading the board sits under. It only changes what assistive technology reads,
+	 * never how the titles look. A custom header brings its own heading and ignores it.
+	 * Defaults to `provideHubBoard()`, itself 2.
+	 */
+	readonly headingLevel = input<HubBoardHeadingLevel>(inject(HUB_BOARD_CONFIG).headingLevel);
 
 	/**
 	 * Unique, SSR-safe id prefix for this board instance. Used to build stable

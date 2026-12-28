@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.10.0] - 2026-12-27
+
+### Added
+
+- **`headingLevel` sets the level of the column titles.** The default header drew them as `h5` wherever the board was, so most pages skipped levels. The input takes 1 to 6 and only changes what assistive technology announces, never how the titles look. `provideHubBoard({ headingLevel })` sets it for the whole application. A custom `columnHeaderTpt` brings its own heading and ignores it.
+
+### Changed
+
+- **Column titles are announced at level 2 by default**, instead of 5. It is the only level that never skips one. A test that looks for them with `level: 5` has to change.
+- **Card titles are no longer headings.** Cards are already list items, and a board with 80 cards added 80 headings to the page. They look the same and are still read. A test that looks for a card by its heading role has to look for the list item or the text.
+
+### Fixed
+
+- **The column description is not announced as a heading.** It was an `h6`, even when it was empty.
+- **An empty column with a `columnEmptyTpt` is no longer a malformed list.** The column body kept `role="list"` around the template, and a list may not contain a button or free text. The role goes while the template is shown and comes back with the first card.
+
 ## [22.9.0] - 2026-12-21
 
 ### Added

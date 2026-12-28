@@ -16,6 +16,9 @@ export * from './lib/directives/card-template.directive';
 export * from './lib/directives/column-drag-preview.directive';
 export * from './lib/directives/column-placeholder.directive';
 
+// configuration
+export * from './lib/board-config';
+
 // components
 export * from './lib/components/board/board.component';
 

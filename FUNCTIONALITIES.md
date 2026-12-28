@@ -22,6 +22,7 @@ This table details the functionalities of the `ng-hub-ui-board` library and indi
 | | Custom Drop Target Template (`*columnDropTpt`) | ✅ |
 | **Configuration** | Disable Column Sorting | ✅ |
 | | Accessible Board Name (`boardLabel`) | ✅ |
+| | Heading level of the column titles (`headingLevel`, `provideHubBoard()`) | ❌ |
 | | Translucent columns and cards, without blur, under the `ng-hub-ui-ds` glass layer | ❌ |
 
 ---

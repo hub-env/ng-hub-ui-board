@@ -42,9 +42,10 @@
 							>
 							</ng-container>
 						</div>
+						<!-- The empty template holds arbitrary content, which a list may not contain. -->
 						<div
 							class="hub-board__column-body"
-							role="list"
+							[attr.role]="!column.cards.length && columnEmptyTpt() ? null : 'list'"
 							[class.hub-board__column-body--drag-over]="hoveredColumnIndex() === index"
 							(scroll)="onScroll(index, $event)"
 							(dragover)="onCardDragOver($event, column, index)"
@@ -157,16 +158,19 @@
 }
 
 <ng-template #defaultCardTpt let-item="item">
-	<h6 class="hub-board__card-title">{{ item.title }}</h6>
+	<!-- Not a heading: cards are list items already, and one heading per card would bury the columns.
+	     The tag stays so the host page keeps styling it. -->
+	<h6 class="hub-board__card-title" role="presentation">{{ item.title }}</h6>
 	<p class="hub-board__card-subtitle">{{ item.description }}</p>
 </ng-template>
 
 <ng-template #defaultColumnHeaderTpt let-column="column">
 	<div class="d-flex flex-column">
-		<h5 class="hub-board__column-header-title">
+		<h5 class="hub-board__column-header-title" [attr.aria-level]="headingLevel()">
 			{{ column.title }}
 		</h5>
-		<h6 class="hub-board__column-header-subtitle">
+		<!-- A description, often empty: it must not be announced as a heading. -->
+		<h6 class="hub-board__column-header-subtitle" role="presentation">
 			{{ column.description }}
 		</h6>
 	</div>
