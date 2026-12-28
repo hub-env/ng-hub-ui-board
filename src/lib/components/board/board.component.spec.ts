@@ -364,6 +364,20 @@ describe('HubBoardComponent', () => {
 			expect(liveRegion().textContent).toContain('Position 1 of 2 in "Column 1"');
 		});
 
+		it('should leave the keys pressed on a control inside the card to that control', () => {
+			const button = document.createElement('button');
+			cardElements()[0].appendChild(button);
+
+			for (const key of ['Enter', ' ']) {
+				const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+				button.dispatchEvent(event);
+				fixture.detectChanges();
+
+				expect(event.defaultPrevented).toBe(false);
+				expect(component.keyboardMoveState()).toBeNull();
+			}
+		});
+
 		it('grab → ArrowDown → Enter commits and emits the same payload shape as a pointer drop', () => {
 			const emitSpy = vi.spyOn(component.onCardMoved, 'emit').mockReturnValue(undefined);
 

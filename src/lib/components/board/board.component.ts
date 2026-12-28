@@ -767,7 +767,8 @@ export class HubBoardComponent {
 	 * @param cardIndex - The index of the card within the column.
 	 */
 	onCardKeydown(event: KeyboardEvent, card: BoardCard, columnIndex: number, cardIndex: number): void {
-		if (card.disabled) {
+		// A key pressed on a button or a field inside the card belongs to that control.
+		if (card.disabled || event.target !== event.currentTarget) {
 			return;
 		}
 

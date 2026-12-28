@@ -1,5 +1,5 @@
-:root,
-:host {
+// Zero specificity, so `hub-board { --hub-board-…: … }` in the host application wins over these defaults.
+:where(:host) {
 	--hub-board-container-color: var(--hub-sys-text-body, #212529);
 	--hub-board-container-bg: var(--hub-sys-surface-page, #fff);
 	--hub-board-border-width: var(--hub-ref-border-width, 1px);

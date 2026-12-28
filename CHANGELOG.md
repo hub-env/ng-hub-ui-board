@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **`--hub-board-*` variables set on `hub-board` or `.hub-board` are applied.** The defaults of the component had more weight than a rule of the application, so the example of the README changed nothing.
+- **Enter and Space on a button or a field inside a card go to that control.** They grabbed the card instead, so the button could not be used with the keyboard.
+
 ## [22.10.0] - 2026-12-27
 
 ### Added
